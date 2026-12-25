@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PodiumGlobal | Public Speaking Club</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            500: '#1e3a8a',
+                            700: '#1e3a5f',
+                            900: '#0a192f',
+                        },
+                        gold: {
+                            400: '#facc15',
+                            500: '#eab308',
+                            600: '#ca8a04',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom styles for enhancements */
+        .hero-gradient {
+            background: linear-gradient(135deg, rgba(10, 25, 47, 0.95) 0%, rgba(30, 58, 95, 0.9) 100%), url('https://placehold.co/1920x1080/0a192f/0a192f?text=+') center/cover;
+        }
+        .fade-in {
+            animation: fadeIn 1s ease-in forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 bg-gray-50 overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#" class="text-2xl font-serif font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-microphone-lines text-gold-500"></i>
+                        PodiumGlobal
+                    </a>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#about" class="text-gray-200 hover:text-gold-400 font-medium transition">About</a>
+                    <a href="#events" class="text-gray-200 hover:text-gold-400 font-medium transition">Events</a>
+                    <a href="#testimonials" class="text-gray-200 hover:text-gold-400 font-medium transition">Testimonials</a>
+                    <a href="#join" class="bg-gold-500 hover:bg-gold-400 text-navy-900 px-6 py-2 rounded-full font-bold transition shadow-lg shadow-gold-500/30">Join Us</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-white hover:text-gold-400 focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-navy-900 absolute w-full shadow-xl">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#about" class="block px-3 py-2 text-white hover:text-gold-400 font-medium mobile-link">About</a>
+                <a href="#events" class="block px-3 py-2 text-white hover:text-gold-400 font-medium mobile-link">Events</a>
+                <a href="#testimonials" class="block px-3 py-2 text-white hover:text-gold-400 font-medium mobile-link">Testimonials</a>
+                <a href="#join" class="block px-3 py-2 text-gold-400 font-bold mobile-link">Join Us</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative hero-gradient h-screen min-h-[600px] flex items-center justify-center text-center px-4 pt-20">
+        <div class="max-w-4xl mx-auto fade-in">
+            <span class="text-gold-400 font-semibold tracking-wider uppercase mb-4 block">Welcome to PodiumGlobal</span>
+            <h1 class="text-5xl md:text-7xl font-serif font-bold text-white mb-6 leading-tight">
+                Find Your Voice, <br> Inspire the World.
+            </h1>
+            <p class="text-lg md:text-xl text-gray-300 mb-10 max-w-2xl mx-auto">
+                Join a supportive community of professionals and students dedicated to mastering the art of public speaking, leadership, and effective communication.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#join" class="bg-gold-500 hover:bg-gold-400 text-navy-900 px-8 py-4 rounded-full font-bold text-lg transition shadow-xl shadow-gold-500/20">
+                    Become a Member
+                </a>
+                <a href="#events" class="bg-transparent border-2 border-white hover:border-gold-400 text-white hover:text-gold-400 px-8 py-4 rounded-full font-bold text-lg transition">
+                    View Upcoming Events
+                </a>
+            </div>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <a href="#about" class="text-white opacity-70 hover:opacity-100 hover:text-gold-400">
+                <i class="fa-solid fa-chevron-down text-3xl"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-sm font-bold text-gold-600 uppercase tracking-wide">Why Join Us</h2>
+                <h3 class="mt-2 text-3xl leading-8 font-serif font-bold tracking-tight text-navy-900 sm:text-4xl">
+                    Transform Your Communication Skills
+                </h3>
+                <p class="mt-4 max-w-2xl text-xl text-gray-500 mx-auto">
+                    Whether you're preparing for a boardroom presentation, a wedding toast, or a keynote speech, we provide the platform to practice and perfect.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <!-- Benefit 1 -->
+                <div class="bg-gray-50 rounded-2xl p-8 border border-gray-100 hover:shadow-xl transition duration-300 group">
+                    <div class="w-14 h-14 bg-navy-900 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-user-tie text-gold-400 text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-navy-900 mb-3">Build Confidence</h4>
+                    <p class="text-gray-600">
+                        Overcome stage fright in a supportive, judgment-free environment. Regular practice helps you speak with authority and ease.
+                    </p>
+                </div>
+                <!-- Benefit 2 -->
+                <div class="bg-gray-50 rounded-2xl p-8 border border-gray-100 hover:shadow-xl transition duration-300 group">
+                    <div class="w-14 h-14 bg-navy-900 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-users text-gold-400 text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-navy-900 mb-3">Network & Connect</h4>
+                    <p class="text-gray-600">
+                        Meet ambitious individuals from diverse backgrounds. Share ideas, gain new perspectives, and build lasting professional relationships.
+                    </p>
+                </div>
+                <!-- Benefit 3 -->
+                <div class="bg-gray-50 rounded-2xl p-8 border border-gray-100 hover:shadow-xl transition duration-300 group">
+                    <div class="w-14 h-14 bg-navy-900 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-lightbulb text-gold-400 text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-navy-900 mb-3">Leadership Skills</h4>
+                    <p class="text-gray-600">
+                        Speaking is leading. Learn how to structure your thoughts, persuade audiences, and facilitate meetings effectively.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Meetings & Events Section -->
+    <section id="events" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-sm font-bold text-gold-600 uppercase tracking-wide">Schedule</h2>
+                <h3 class="mt-2 text-3xl leading-8 font-serif font-bold tracking-tight text-navy-900 sm:text-4xl">
+                    Upcoming Meetings & Events
+                </h3>
+            </div>
+
+            <div class="bg-white shadow-lg rounded-2xl overflow-hidden border border-gray-100">
+                <ul class="divide-y divide-gray-200">
+                    <!-- Event 1 -->
+                    <li class="p-6 sm:p-8 hover:bg-gray-50 transition flex flex-col sm:flex-row gap-6 items-start sm:items-center">
+                        <div class="flex-shrink-0 bg-navy-900 text-center rounded-lg p-3 min-w-[100px]">
+                            <span class="block text-gold-400 font-bold text-2xl">15</span>
+                            <span class="block text-white text-sm uppercase tracking-wider">Oct</span>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="text-xl font-bold text-navy-900 mb-1">Impromptu Speaking Workshop</h4>
+                            <p class="text-gray-600 mb-2">Learn how to think on your feet and deliver structured, impactful answers without preparation.</p>
+                            <div class="flex items-center text-sm text-gray-500 gap-4">
+                                <span><i class="fa-regular fa-clock mr-1"></i> 6:30 PM - 8:30 PM</span>
+                                <span><i class="fa-solid fa-location-dot mr-1"></i> Main Hall / Zoom</span>
+                            </div>
+                        </div>
+                        <div class="mt-4 sm:mt-0">
+                            <a href="#join" class="text-navy-700 hover:text-gold-600 font-semibold border border-navy-700 hover:border-gold-600 rounded-full px-5 py-2 transition inline-block">RSVP</a>
+                        </div>
+                    </li>
+                    
+                    <!-- Event 2 -->
+                    <li class="p-6 sm:p-8 hover:bg-gray-50 transition flex flex-col sm:flex-row gap-6 items-start sm:items-center">
+                        <div class="flex-shrink-0 bg-navy-900 text-center rounded-lg p-3 min-w-[100px]">
+                            <span class="block text-gold-400 font-bold text-2xl">22</span>
+                            <span class="block text-white text-sm uppercase tracking-wider">Oct</span>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="text-xl font-bold text-navy-900 mb-1">Storytelling in Business</h4>
+                            <p class="text-gray-600 mb-2">Guest speaker presentation on using narratives to sell ideas, products, and yourself.</p>
+                            <div class="flex items-center text-sm text-gray-500 gap-4">
+                                <span><i class="fa-regular fa-clock mr-1"></i> 7:00 PM - 9:00 PM</span>
+                                <span><i class="fa-solid fa-location-dot mr-1"></i> Downtown Library</span>
+                            </div>
+                        </div>
+                        <div class="mt-4 sm:mt-0">
+                            <a href="#join" class="text-navy-700 hover:text-gold-600 font-semibold border border-navy-700 hover:border-gold-600 rounded-full px-5 py-2 transition inline-block">RSVP</a>
+                        </div>
+                    </li>
+
+                    <!-- Event 3 -->
+                    <li class="p-6 sm:p-8 hover:bg-gray-50 transition flex flex-col sm:flex-row gap-6 items-start sm:items-center">
+                        <div class="flex-shrink-0 bg-navy-900 text-center rounded-lg p-3 min-w-[100px]">
+                            <span class="block text-gold-400 font-bold text-2xl">05</span>
+                            <span class="block text-white text-sm uppercase tracking-wider">Nov</span>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="text-xl font-bold text-navy-900 mb-1">Monthly Showcase Night</h4>
+                            <p class="text-gray-600 mb-2">Members deliver prepared speeches. Open to guests to observe and network.</p>
+                            <div class="flex items-center text-sm text-gray-500 gap-4">
+                                <span><i class="fa-regular fa-clock mr-1"></i> 6:30 PM - 9:00 PM</span>
+                                <span><i class="fa-solid fa-location-dot mr-1"></i> Community Center</span>
+                            </div>
+                        </div>
+                        <div class="mt-4 sm:mt-0">
+                            <a href="#join" class="text-navy-700 hover:text-gold-600 font-semibold border border-navy-700 hover:border-gold-600 rounded-full px-5 py-2 transition inline-block">RSVP</a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-20 bg-navy-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-sm font-bold text-gold-400 uppercase tracking-wide">Member Stories</h2>
+                <h3 class="mt-2 text-3xl leading-8 font-serif font-bold tracking-tight sm:text-4xl">
+                    Hear from Our Community
+                </h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-navy-700 rounded-2xl p-8 relative">
+                    <i class="fa-solid fa-quote-left text-4xl text-navy-500 absolute top-6 right-8 opacity-50"></i>
+                    <p class="text-gray-300 italic mb-6 relative z-10">
+                        "Before joining, I would shake before team meetings. Now, I regularly volunteer to present our quarterly results. This club completely changed my career trajectory."
+                    </p>
+                    <div class="flex items-center">
+                        <div class="h-12 w-12 rounded-full bg-gold-500 flex items-center justify-center text-navy-900 font-bold text-xl">
+                            SJ
+                        </div>
+                        <div class="ml-4">
+                            <h5 class="font-bold">Pradeep</h5>
+                            <p class="text-sm text-gray-400">Business Owner</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="bg-navy-700 rounded-2xl p-8 relative">
+                    <i class="fa-solid fa-quote-left text-4xl text-navy-500 absolute top-6 right-8 opacity-50"></i>
+                    <p class="text-gray-300 italic mb-6 relative z-10">
+                        "The constructive feedback is gold. It's not just about speaking; it's about structuring thoughts logically. I highly recommend it to anyone in tech."
+                    </p>
+                    <div class="flex items-center">
+                        <div class="h-12 w-12 rounded-full bg-gold-500 flex items-center justify-center text-navy-900 font-bold text-xl">
+                            DP
+                        </div>
+                        <div class="ml-4">
+                            <h5 class="font-bold">Vikram Kumar</h5>
+                            <p class="text-sm text-gray-400">Software Engineer</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="bg-navy-700 rounded-2xl p-8 relative md:col-span-2 lg:col-span-1">
+                    <i class="fa-solid fa-quote-left text-4xl text-navy-500 absolute top-6 right-8 opacity-50"></i>
+                    <p class="text-gray-300 italic mb-6 relative z-10">
+                        "A wonderfully diverse and supportive group. I joined to prepare for my master's defense, and stayed because of the amazing community and friends I made."
+                    </p>
+                    <div class="flex items-center">
+                        <div class="h-12 w-12 rounded-full bg-gold-500 flex items-center justify-center text-navy-900 font-bold text-xl">
+                            MR
+                        </div>
+                        <div class="ml-4">
+                            <h5 class="font-bold">Rajneesh</h5>
+                            <p class="text-sm text-gray-400">Cloud Professional</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact / Join Us Section -->
+    <section id="join" class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gray-50 rounded-3xl shadow-xl overflow-hidden border border-gray-100 flex flex-col md:flex-row">
+                
+                <div class="bg-navy-900 text-white p-10 md:w-2/5 flex flex-col justify-center relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-full opacity-10" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 20px 20px;"></div>
+                    <div class="relative z-10">
+                        <h3 class="text-3xl font-serif font-bold mb-4 text-gold-400">Ready to Speak Up?</h3>
+                        <p class="text-gray-300 mb-8">
+                            Attend your first meeting as a guest for free. Fill out the form, and we'll send you the details.
+                        </p>
+                        <div class="space-y-4">
+                            <div class="flex items-center">
+                                <i class="fa-solid fa-envelope text-gold-500 w-6"></i>
+                                <span class="text-gray-300">info@Podiumglobal.in</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fa-solid fa-phone text-gold-500 w-6"></i>
+                                <span class="text-gray-300">9821902174,9871162441,
+                                    <br> 9213333345</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fa-solid fa-location-dot text-gold-500 w-6"></i>
+                                <span class="text-gray-300">Top Floor, Yc Space, Plot No. 94, opposite Metro Station, near Radisson Blu, Sector 13, Dwarka, New Delhi, Delhi, 110078</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-10 md:w-3/5">
+                    <!-- Success Message (Hidden by default) -->
+                    <div id="formSuccess" class="hidden bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative mb-6" role="alert">
+                        <span class="block sm:inline">Thanks for reaching out! We'll be in touch shortly with meeting details.</span>
+                    </div>
+
+                    <form id="joinForm" class="space-y-6">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-700">Full Name</label>
+                            <input type="text" id="name" required class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-navy-500 focus:border-navy-500 transition outline-none">
+                        </div>
+                        
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700">Email Address</label>
+                            <input type="email" id="email" required class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-navy-500 focus:border-navy-500 transition outline-none">
+                        </div>
+                        
+                        <div>
+                            <label for="interest" class="block text-sm font-medium text-gray-700">Primary Interest</label>
+                            <select id="interest" class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-navy-500 focus:border-navy-500 transition outline-none bg-white">
+                                <option>Attending as a Guest</option>
+                                <option>Becoming a Member</option>
+                                <option>Corporate Training</option>
+                                <option>General Inquiry</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-gray-700">Message (Optional)</label>
+                            <textarea id="message" rows="3" class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-navy-500 focus:border-navy-500 transition outline-none"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-lg font-bold text-navy-900 bg-gold-500 hover:bg-gold-400 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gold-500 transition">
+                            Submit Inquiry
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-navy-900 text-gray-400 py-12 border-t border-navy-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <a href="#" class="text-2xl font-serif font-bold text-white flex items-center gap-2 justify-center md:justify-start">
+                        <i class="fa-solid fa-microphone-lines text-gold-500"></i>
+                        Podiumglobal
+                    </a>
+                    <p class="mt-2 text-sm text-center md:text-left">Empowering voices since 2010.</p>
+                </div>
+                
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-gold-400 transition text-xl"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-gold-400 transition text-xl"><i class="fa-brands fa-linkedin"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-gold-400 transition text-xl"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-gold-400 transition text-xl"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="mt-8 pt-8 border-t border-navy-700 text-sm text-center">
+                <p>&copy; 2026 Podiumglobal Public Speaking Club. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Interactions -->
+    <script>
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                navbar.classList.add('bg-navy-900', 'shadow-lg');
+                navbar.classList.remove('bg-transparent');
+            } else {
+                navbar.classList.remove('bg-navy-900', 'shadow-lg');
+                navbar.classList.add('bg-transparent');
+            }
+        });
+
+        // Initialize navbar state on load
+        if (window.scrollY > 20) {
+            navbar.classList.add('bg-navy-900', 'shadow-lg');
+        }
+
+        // Mobile menu toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            // Ensure background is solid when menu is open
+            if (!mobileMenu.classList.contains('hidden') && window.scrollY <= 20) {
+                navbar.classList.add('bg-navy-900');
+            } else if (mobileMenu.classList.contains('hidden') && window.scrollY <= 20) {
+                navbar.classList.remove('bg-navy-900');
+            }
+        });
+
+        // Close mobile menu on link click
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Form submission handling
+        document.getElementById('joinForm').addEventListener('submit', function(e) {
+            e.preventDefault(); // Prevent actual form submission
+            
+            // Show success message
+            const successMsg = document.getElementById('formSuccess');
+            successMsg.classList.remove('hidden');
+            
+            // Reset form
+            this.reset();
+            
+            // Hide message after 5 seconds
+            setTimeout(() => {
+                successMsg.classList.add('hidden');
+            }, 5000);
+        });
+    </script>
+</body>
+</html>
